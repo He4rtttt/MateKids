@@ -1,0 +1,12 @@
+<h2>Elige tu Avatar</h2>
+<div style="display:flex; gap:10px;">
+  <div *ngFor="let avatar of avatars" 
+       (click)="seleccionar(avatar.id)"
+       style="cursor:pointer; border: 2px solid transparent; text-align: center; padding: 10px;"
+       class="avatar-option">
+    <img [src]="'assets/avatars/' + avatar.image"
+         [alt]="avatar.name"
+         width="100">
+    <p>{{avatar.name}}</p>
+  </div>
+</div>

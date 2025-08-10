@@ -1,0 +1,18 @@
+.avatar-option {
+  transition: border-color 0.2s ease;
+}
+
+.avatar-option:hover {
+  border: 2px solid #007bff !important;
+  transform: scale(1.05);
+}
+
+.avatar-option img {
+  border-radius: 10px;
+}
+
+.avatar-option p {
+  margin-top: 8px;
+  font-weight: bold;
+  color: #333;
+}

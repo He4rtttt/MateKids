@@ -1,0 +1,43 @@
+<div class="home-container">
+  <!-- Contenido principal siempre visible -->
+  <div class="main-content">
+    <h2 class="welcome-title">¡Bienvenido a MathKids! 🎉</h2>
+    <p class="welcome-description">¡Aprende matemáticas de la forma más divertida!</p>
+    
+    <!-- Mostrar avatar seleccionado si existe -->
+    <div *ngIf="avatarSeleccionado" class="avatar-display">
+      <div class="avatar-card">
+        <h3>¡Tu compañero de aventuras!</h3>
+        <p><strong>{{avatarSeleccionado.name}}</strong></p>
+        <small>¡Listo para aprender matemáticas!</small>
+      </div>
+    </div>
+    
+    <!-- Botón para seleccionar avatar si no hay uno -->
+    <div *ngIf="!avatarSeleccionado" class="no-avatar-section">
+      <button class="big-button avatar-button" (click)="navegarAAvatar()">
+        🎭 <br>
+        <span>¡Elige tu Avatar!</span>
+      </button>
+      <p class="avatar-message">Primero selecciona tu compañero de aventuras</p>
+    </div>
+    
+    <!-- Sección de operaciones matemáticas -->
+    <div class="operations-section">
+      <h3 class="section-title">¿Qué quieres practicar hoy?</h3>
+      <div class="operations-grid">
+        <app-operation-card 
+          *ngFor="let operation of availableOperations" 
+          [card]="operation"
+          (cardClicked)="onOperationClick($event)">
+        </app-operation-card>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Status visible -->
+  <div class="home-status">
+    <span class="status-icon">✅</span>
+    <span>HomeComponent funcionando</span>
+  </div>
+</div>

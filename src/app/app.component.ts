@@ -9,4 +9,8 @@ import { RouterOutlet } from '@angular/router';
 })
 export class AppComponent {
   title = 'math-kids-app';
+
+  getCurrentTime(): string {
+    return new Date().toLocaleTimeString();
+  }
 }

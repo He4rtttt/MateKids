@@ -1,0 +1,170 @@
+<!-- Equations Game - Drag & Drop Interface -->
+<div class="game-container">
+  
+  <!-- Game Header -->
+  <div class="game-header">
+    <div class="header-left">
+      <button class="back-button" (click)="goToHome()">
+        <span class="back-icon">←</span>
+        <span>Volver</span>
+      </button>
+    </div>
+    
+    <div class="header-center">
+      <h1 class="game-title">🧮 Ecuaciones Interactivas</h1>
+      <div class="level-info">
+        Ejercicio #{{totalEquationsCompleted}} • Nivel {{level}} • Paso {{currentStep?.stepNumber || 0}}
+      </div>
+    </div>
+    
+    <div class="header-right">
+      <div class="score-display">
+        <span class="score-label">Puntos:</span>
+        <span class="score-value">{{score}}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Avatar Section -->
+  <div class="avatar-section" *ngIf="selectedAvatar">
+    <div class="avatar-container">
+      <img [src]="'assets/avatars/' + selectedAvatar.image" 
+           [alt]="selectedAvatar.name" 
+           class="avatar-image">
+      <div class="avatar-speech-bubble">
+        <p class="avatar-message">{{currentStep?.avatarMessage || 'Hola, soy ' + selectedAvatar.name + '. ¡Vamos a resolver ecuaciones!'}}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-container">
+    <div class="loading-spinner"></div>
+    <p class="loading-text">Preparando ecuación...</p>
+  </div>
+
+  <!-- Game Content -->
+  <div *ngIf="!isLoading && currentEquation" class="game-content">
+    
+    <!-- Step Description -->
+    <div class="step-description">
+      <h3 class="step-title">{{currentStep?.description}}</h3>
+      <div class="equation-display">
+        <span class="original-equation">Ecuación original: {{currentEquation.originalExpression}}</span>
+      </div>
+    </div>
+
+    <!-- Step History Section - Visual Sequence -->
+    <div class="step-history-section" *ngIf="stepHistory.length > 0">
+      <h4 class="history-title">📚 Secuencia de Pasos:</h4>
+      <div class="history-sequence">
+        <ng-container *ngFor="let step of stepHistory; let i = index; let last = last">
+          <div class="history-equation-card" [class.current-step]="i === currentStepIndex">
+            <div class="step-number-badge">Paso {{step.stepNumber}}</div>
+            <div class="equation-visual">
+              <div class="equation-side left-side">{{step.expectedLeftSide}}</div>
+              <div class="equation-equals">=</div>
+              <div class="equation-side right-side">{{step.expectedRightSide}}</div>
+            </div>
+            <div class="step-status">✅</div>
+          </div>
+          
+          <!-- Show arrow between steps -->
+          <div class="step-arrow" *ngIf="!last">⬇️</div>
+        </ng-container>
+      </div>
+    </div>
+
+    <!-- Main Equation Area -->
+    <div class="equation-workspace">
+      
+      <!-- Left Side Drop Zone -->
+      <app-drop-zone
+        dropListId="left-zone"
+        title="Lado Izquierdo"
+        side="left"
+        [tokens]="currentEquation.leftSide"
+        [connectedDropLists]="dropListIds"
+        [selectedTokenId]="selectedTokenId"
+        [glowingTokenId]="glowingTokenId"
+        (tokenDropped)="onTokenDropped($event)"
+        (tokenSelected)="onTokenSelected($event)">
+      </app-drop-zone>
+
+      <!-- Equals Sign -->
+      <div class="equals-section">
+        <div class="equals-sign">=</div>
+        <div class="balance-indicator" [class.balanced]="currentStep?.isCorrect">
+          <span>⚖️</span>
+        </div>
+      </div>
+
+      <!-- Right Side Drop Zone -->
+      <app-drop-zone
+        dropListId="right-zone"
+        title="Lado Derecho"
+        side="right"
+        [tokens]="currentEquation.rightSide"
+        [connectedDropLists]="dropListIds"
+        [selectedTokenId]="selectedTokenId"
+        [glowingTokenId]="glowingTokenId"
+        (tokenDropped)="onTokenDropped($event)"
+        (tokenSelected)="onTokenSelected($event)">
+      </app-drop-zone>
+      
+    </div>
+
+    <!-- Token Bank -->
+    <div class="token-bank-section">
+      <h4 class="bank-title">🏦 Banco de Tokens</h4>
+      <p class="bank-description">Arrastra estos tokens para formar operaciones</p>
+      
+      <app-drop-zone
+        dropListId="token-bank"
+        title=""
+        side="left"
+        [tokens]="availableTokens"
+        [connectedDropLists]="dropListIds"
+        [selectedTokenId]="selectedTokenId"
+        [glowingTokenId]="glowingTokenId"
+        (tokenDropped)="onTokenDropped($event)"
+        (tokenSelected)="onTokenSelected($event)">
+      </app-drop-zone>
+    </div>
+
+    <!-- Game Controls -->
+    <div class="game-controls">
+      <button class="control-button hint-button" (click)="showHintMessage()">
+        <span class="button-icon">💡</span>
+        <span>Pista</span>
+      </button>
+
+      <button class="control-button next-button" 
+              *ngIf="currentEquation?.isCompleted"
+              (click)="nextExercise()">
+        <span class="button-icon">➡️</span>
+        <span>Siguiente Ejercicio</span>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Celebration Overlay -->
+  <div *ngIf="showCelebration" class="celebration-overlay">
+    <div class="celebration-content">
+      <div class="celebration-emoji">🎉</div>
+      <h2 class="celebration-title">¡Excelente!</h2>
+      <p class="celebration-message">Has resuelto la ecuación correctamente</p>
+      <div class="celebration-score">+100 puntos</div>
+    </div>
+  </div>
+
+  <!-- Hint Overlay -->
+  <div *ngIf="showHint" class="hint-overlay">
+    <div class="hint-content">
+      <div class="hint-icon">💡</div>
+      <p class="hint-message">{{currentStep?.avatarMessage}}</p>
+    </div>
+  </div>
+
+</div>
